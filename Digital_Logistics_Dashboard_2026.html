@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Digital Logistics — Project Manifest 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg: #FFFFFF;
+  --panel: #FFFFFF;
+  --panel-raised: #F7F5F1;
+  --border: #D9D4CB;
+  --border-light: #BFB8AC;
+  --amber: #D97706;
+  --amber-dim: #F0B873;
+  --amber-bg: #FEF1DC;
+  --green: #15803D;
+  --green-dim: #86C9A0;
+  --green-bg: #E1F4E8;
+  --red: #C0231F;
+  --red-dim: #E89A97;
+  --red-bg: #FBE6E5;
+  --blue: #1D5C8C;
+  --slate: #56616E;
+  --slate-bg: #ECEEF0;
+  --slate-dim: #AEB6BD;
+  --text: #1C1A17;
+  --text-dim: #5B5650;
+  --text-faint: #847D72;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  font-size:19px;
+}
+body{
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(199,91,18,0.05), transparent 40%),
+    repeating-linear-gradient(135deg, transparent, transparent 39px, rgba(0,0,0,0.012) 39px, rgba(0,0,0,0.012) 40px);
+}
+
+.wrap{max-width:1320px;margin:0 auto;padding:40px 28px 90px;}
+
+/* ===== HEADER / MANIFEST STAMP ===== */
+.masthead{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  border-bottom:3px solid var(--text);
+  padding-bottom:20px;
+  margin-bottom:8px;
+}
+.masthead-left .eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:16px;
+  letter-spacing:3px;
+  color:var(--amber);
+  text-transform:uppercase;
+  margin-bottom:10px;
+  font-weight:600;
+}
+.masthead h1{
+  font-family:'Oswald',sans-serif;
+  font-weight:700;
+  font-size:58px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  line-height:1;
+}
+.masthead h1 span{color:var(--text-dim);font-weight:500;}
+.masthead-right{
+  text-align:right;
+  font-family:'JetBrains Mono',monospace;
+  font-size:17px;
+  color:var(--text-dim);
+  line-height:1.7;
+}
+.masthead-right b{color:var(--text);}
+.stamp{
+  display:inline-block;
+  border:2px solid var(--green);
+  color:var(--green);
+  font-family:'Oswald',sans-serif;
+  font-weight:600;
+  letter-spacing:2px;
+  font-size:16px;
+  padding:4px 12px;
+  transform:rotate(-2deg);
+  margin-top:10px;
+  text-transform:uppercase;
+}
+.subbar{
+  display:flex;
+  justify-content:space-between;
+  font-family:'JetBrains Mono',monospace;
+  font-size:15px;
+  color:var(--text-faint);
+  letter-spacing:1px;
+  padding:12px 0 32px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:32px;
+}
+
+/* ===== KPI STRIP ===== */
+.kpi-strip{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-bottom:44px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.04);
+}
+.kpi-cell{
+  background:var(--panel);
+  padding:20px 22px;
+  position:relative;
+  border-top:3px solid transparent;
+}
+.kpi-cell .num{
+  font-family:'Oswald',sans-serif;
+  font-size:47px;
+  font-weight:600;
+  line-height:1;
+}
+.kpi-cell .lbl{
+  font-size:15px;
+  color:var(--text-dim);
+  margin-top:8px;
+  letter-spacing:0.3px;
+  font-weight:500;
+}
+.kpi-cell.accent{border-top-color:var(--amber);}
+.kpi-cell.accent .num{color:var(--amber);}
+.kpi-cell.good{border-top-color:var(--green);}
+.kpi-cell.good .num{color:var(--green);}
+
+/* ===== SECTION HEADERS ===== */
+.section-head{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin:52px 0 20px;
+}
+.section-head .tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:15px;
+  color:#FFFFFF;
+  background:var(--amber);
+  padding:4px 10px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+.section-head h2{
+  font-family:'Oswald',sans-serif;
+  font-size:27px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-weight:600;
+}
+.section-head .rule{flex:1;height:1px;background:var(--border);}
+
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-bottom:16px;
+  font-size:15.5px;
+  color:var(--text-dim);
+}
+.legend-item{display:inline-flex;align-items:center;gap:7px;font-weight:500;}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+
+/* ===== OVERVIEW TABLE ===== */
+.manifest-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:18px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  box-shadow:0 1px 3px rgba(0,0,0,0.04);
+}
+.manifest-table thead th{
+  text-align:left;
+  font-family:'JetBrains Mono',monospace;
+  font-size:15px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--text-faint);
+  padding:14px 16px;
+  border-bottom:2px solid var(--border-light);
+  white-space:nowrap;
+}
+.manifest-table tbody tr{
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:background .15s;
+}
+.manifest-table tbody tr:hover{background:var(--panel-raised);}
+.manifest-table tbody tr.sub td.proj{padding-left:34px;color:var(--text-dim);}
+.manifest-table td{padding:13px 16px;vertical-align:middle;}
+.manifest-table td.no{font-family:'JetBrains Mono',monospace;color:var(--text-faint);}
+.manifest-table td.head-name{color:var(--blue);font-size:17px;font-weight:600;}
+.manifest-table td.dates{font-family:'JetBrains Mono',monospace;color:var(--text-dim);font-size:16.5px;}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:15px;
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:0.5px;
+  padding:5px 11px;
+  border-radius:3px;
+  text-transform:uppercase;
+  white-space:nowrap;
+  font-weight:700;
+}
+.status-pill::before{
+  content:'';
+  width:8px;height:8px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.status-done{background:var(--green-bg);color:var(--green);border:1.5px solid var(--green);}
+.status-done::before{background:var(--green);}
+.status-process{background:var(--amber-bg);color:var(--amber);border:1.5px solid var(--amber);}
+.status-process::before{background:var(--amber);}
+.status-design{background:var(--slate-bg);color:var(--slate);border:1.5px solid var(--slate-dim);}
+.status-design::before{background:var(--slate);}
+.progress-cell{display:flex;align-items:center;gap:10px;min-width:130px;}
+.progress-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:4px;background:var(--amber);}
+.progress-fill.done{background:var(--green);}
+.progress-fill.notstarted{background:var(--slate-dim);}
+.progress-pct{font-family:'JetBrains Mono',monospace;font-size:16.5px;color:var(--text-dim);width:40px;text-align:right;font-weight:600;}
+
+/* ===== PROJECT CARDS GRID ===== */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.proj-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:22px;
+  cursor:pointer;
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,0.04);
+}
+.proj-card:hover{border-color:var(--amber-dim);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.08);}
+.proj-card::before{
+  content:'';
+  position:absolute;top:0;left:0;bottom:0;width:4px;
+  background:var(--amber);
+}
+.proj-card.is-done::before{background:var(--green);}
+.proj-card.is-design::before{background:var(--slate-dim);}
+.pc-no-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;}
+.proj-card .pc-no{
+  font-family:'JetBrains Mono',monospace;
+  font-size:14px;
+  color:var(--text-faint);
+  letter-spacing:1px;
+  font-weight:600;
+}
+.proj-card h3{
+  font-family:'Oswald',sans-serif;
+  font-size:22px;
+  font-weight:600;
+  margin:8px 0 12px;
+  line-height:1.25;
+}
+.proj-card .pc-meta{
+  display:flex;
+  justify-content:space-between;
+  font-size:16px;
+  color:var(--text-dim);
+  font-family:'JetBrains Mono',monospace;
+  margin-bottom:14px;
+}
+.pc-progress-row{display:flex;align-items:center;gap:10px;}
+.pc-progress-row .progress-track{height:6px;}
+.pc-bignum{
+  font-family:'Oswald',sans-serif;
+  font-size:27px;
+  font-weight:600;
+  color:var(--amber);
+  width:58px;
+  text-align:right;
+}
+.is-done .pc-bignum{color:var(--green);}
+.is-design .pc-bignum{color:var(--slate);}
+.pc-cta{
+  margin-top:16px;
+  font-size:15px;
+  color:var(--text-faint);
+  letter-spacing:1px;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-weight:600;
+}
+.pc-cta svg{width:13px;height:13px;}
+
+/* ===== DETAIL OVERLAY ===== */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(28,26,23,0.55);
+  backdrop-filter:blur(3px);
+  z-index:50;
+  display:none;
+  overflow-y:auto;
+  padding:40px 20px;
+}
+.overlay.open{display:block;}
+.detail{
+  max-width:1100px;
+  margin:0 auto;
+  background:var(--bg);
+  border:1px solid var(--border-light);
+  box-shadow:0 20px 60px rgba(0,0,0,0.25);
+}
+.detail-head{
+  background:#FBF9F5;
+  padding:26px 34px;
+  border-bottom:3px solid var(--amber);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  position:sticky;top:0;
+}
+.detail-head h2{
+  font-family:'Oswald',sans-serif;
+  font-size:34px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+.detail-head .dh-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:16px;
+  color:var(--text-dim);
+  margin-top:8px;
+  letter-spacing:1px;
+}
+.close-btn{
+  background:#FFFFFF;border:1px solid var(--border-light);color:var(--text-dim);
+  width:38px;height:38px;cursor:pointer;font-size:20px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+  flex-shrink:0;
+}
+.close-btn:hover{border-color:var(--amber);color:var(--amber);}
+
+.detail-body{padding:34px;}
+
+/* progress + duedate strip inside detail */
+.dd-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);margin-bottom:34px;
+}
+.dd-cell{background:var(--panel);padding:16px 20px;}
+.dd-cell .l{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text-faint);letter-spacing:1px;text-transform:uppercase;font-weight:600;}
+.dd-cell .v{font-family:'Oswald',sans-serif;font-size:24px;margin-top:6px;}
+.dd-cell .v.amber{color:var(--amber);}
+.dd-cell .v.green{color:var(--green);}
+
+/* issue boxes (DNA page) */
+.issue-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:8px;}
+.box{
+  background:var(--panel-raised);border:1px solid var(--border);padding:20px 22px;
+}
+.box h4{
+  font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--amber);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+  font-weight:600;
+}
+.box h4::before{content:'';width:7px;height:7px;background:var(--amber);display:inline-block;}
+.box ul{list-style:none;font-size:18px;line-height:1.7;color:var(--text-dim);}
+.box ul li{padding-left:16px;position:relative;margin-bottom:8px;}
+.box ul li::before{content:'—';position:absolute;left:0;color:var(--text-faint);}
+
+.phase-row{display:flex;gap:0;margin-bottom:8px;}
+.phase{
+  flex:1;background:var(--panel-raised);border:1px solid var(--border);padding:16px 18px;
+  border-left:4px solid var(--border-light);
+}
+.phase.complete{border-left-color:var(--green);}
+.phase.active{border-left-color:var(--amber);}
+.phase .ph-name{font-size:17px;color:var(--text-dim);margin-bottom:8px;font-weight:500;}
+.phase .ph-pct{font-family:'Oswald',sans-serif;font-size:34px;font-weight:600;}
+.phase.complete .ph-pct{color:var(--green);}
+.phase.active .ph-pct{color:var(--amber);}
+
+/* KPI table small */
+.kpi-table{width:100%;border-collapse:collapse;font-size:18px;margin-top:8px;}
+.kpi-table th{
+  text-align:left;font-family:'JetBrains Mono',monospace;font-size:14.5px;
+  letter-spacing:1px;text-transform:uppercase;color:var(--text-faint);
+  padding:10px 14px;border-bottom:1px solid var(--border-light);
+  font-weight:600;
+}
+.kpi-table td{padding:11px 14px;border-bottom:1px solid var(--border);}
+.kpi-table td.target{font-family:'JetBrains Mono',monospace;color:var(--amber);text-align:right;font-weight:700;}
+
+/* ===== FLOW DIAGRAM (As-is / To-be) ===== */
+.flow-compare{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0 30px;}
+.flow-col-head{
+  font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:2px;
+  text-transform:uppercase;padding:10px 0;margin-bottom:16px;
+  border-bottom:2px solid var(--border-light);
+  font-weight:600;
+}
+.flow-col-head.asis{color:var(--text-dim);}
+.flow-col-head.tobe{color:var(--green);border-bottom-color:var(--green);}
+.flow-step{
+  display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:24px;
+}
+.flow-step:last-child{padding-bottom:0;}
+.flow-dot{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--panel-raised);border:2px solid var(--border-light);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text-dim);
+  margin-top:1px;
+}
+.flow-col-head.tobe ~ .flow-step .flow-dot,
+.tobe-flow .flow-dot{border-color:var(--green);color:var(--green);}
+.asis-flow .flow-dot{border-color:var(--text-faint);}
+.flow-step:not(:last-child)::after{
+  content:'';position:absolute;left:12px;top:27px;bottom:0;width:1px;
+  background:var(--border-light);
+}
+.tobe-flow .flow-step:not(:last-child)::after{background:var(--green-dim);}
+.flow-text{font-size:18px;line-height:1.55;color:var(--text);padding-top:3px;}
+.tobe-flow .flow-text{color:#0F3D26;}
+
+/* risk / pain-point highlight — universal red signal */
+.flow-step.is-risk{
+  background:var(--red-bg);
+  margin:0 -14px 0 -14px;
+  padding:8px 14px 24px;
+  border-radius:6px;
+}
+.flow-step.is-risk .flow-dot{border-color:var(--red);color:var(--red);background:#FFFFFF;}
+.flow-step.is-risk .flow-text{color:#7A1714;font-weight:600;}
+
+/* icon badges next to steps */
+.flow-icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;margin-left:6px;opacity:0.85;vertical-align:-4px;
+}
+
+/* responsive */
+@media (max-width:900px){
+  .kpi-strip{grid-template-columns:repeat(2,1fr);}
+  .card-grid{grid-template-columns:1fr;}
+  .flow-compare{grid-template-columns:1fr;}
+  .issue-grid{grid-template-columns:1fr;}
+  .dd-strip{grid-template-columns:repeat(2,1fr);}
+  .masthead{flex-direction:column;align-items:flex-start;gap:10px;}
+  .masthead-right{text-align:left;}
+}
+
+::selection{background:var(--amber);color:#FFFFFF;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="eyebrow">Logistics Development · Status Manifest</div>
+      <h1>Digital Logistics <span>2026</span></h1>
+    </div>
+    <div class="masthead-right">
+      Reporting period: <b>22 Jun 2026</b><br>
+      Prepared for: <b>Project Manager Review</b>
+      <div class="stamp">9 Active Tracks</div>
+    </div>
+  </div>
+  <div class="subbar">
+    <span>FY2026 PROGRAM OVERVIEW</span>
+    <span>CLICK ANY ROW OR CARD FOR AS-IS / TO-BE DETAIL</span>
+  </div>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip" id="kpiStrip"></div>
+
+  <!-- OVERVIEW TABLE -->
+  <div class="section-head">
+    <span class="tag">01</span>
+    <h2>Annual Plan Overview</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:var(--green);"></span>Done — completed</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--amber);"></span>On Process — in progress</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--slate);"></span>Design — not yet started</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>Pain point in current process</span>
+  </div>
+  <table class="manifest-table">
+    <thead>
+      <tr>
+        <th>No</th><th>Project</th><th>Head</th><th>Start</th><th>End</th><th>Status</th><th style="min-width:140px;">Progress</th>
+      </tr>
+    </thead>
+    <tbody id="overviewBody"></tbody>
+  </table>
+
+  <!-- CARD GRID -->
+  <div class="section-head">
+    <span class="tag">02</span>
+    <h2>Project Detail — As-is / To-be</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="card-grid" id="cardGrid"></div>
+
+</div>
+
+<!-- OVERLAY DETAIL -->
+<div class="overlay" id="overlay">
+  <div class="detail">
+    <div class="detail-head">
+      <div>
+        <h2 id="dHeadTitle"></h2>
+        <div class="dh-sub" id="dHeadSub"></div>
+      </div>
+      <button class="close-btn" id="closeBtn">✕</button>
+    </div>
+    <div class="detail-body" id="dBody"></div>
+  </div>
+</div>
+
+<script>
+const ICONS = {
+  alert: `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 1.5 1 14h14L8 1.5Z" stroke="#C0231F" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v3.5" stroke="#C0231F" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".8" fill="#C0231F"/></svg>`,
+  doc: `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="1.5" width="10" height="13" rx="1" stroke="#1D5C8C" stroke-width="1.2"/><path d="M5.5 5h5M5.5 8h5M5.5 11h3" stroke="#1D5C8C" stroke-width="1.1" stroke-linecap="round"/></svg>`,
+  check: `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.5" stroke="#1F7A4D" stroke-width="1.3"/><path d="M5.2 8.2 7.3 10.3 11 6" stroke="#1F7A4D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  scan: `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 4V1.5H4M12 1.5h2.5V4M14.5 12v2.5H12M4 14.5H1.5V12" stroke="#1D5C8C" stroke-width="1.3" stroke-linecap="round"/><path d="M2.5 8h11" stroke="#1D5C8C" stroke-width="1.3" stroke-dasharray="1.6 1.6"/></svg>`,
+  truck: `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="4.5" width="8" height="6" rx=".5" stroke="#5B5650" stroke-width="1.1"/><path d="M9 6.5h3l2 2.5v1.5h-5" stroke="#5B5650" stroke-width="1.1" stroke-linejoin="round"/><circle cx="4" cy="11.5" r="1.2" stroke="#5B5650" stroke-width="1"/><circle cx="11.5" cy="11.5" r="1.2" stroke="#5B5650" stroke-width="1"/></svg>`,
+  gear: `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="2.3" stroke="#C75B12" stroke-width="1.2"/><path d="M8 1.5v1.6M8 12.9v1.6M14.5 8h-1.6M3.1 8H1.5M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1M12.4 12.4l-1.1-1.1M4.7 4.7 3.6 3.6" stroke="#C75B12" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+  auto: `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 8a6 6 0 0 1 10.5-3.9M14 8a6 6 0 0 1-10.5 3.9" stroke="#1F7A4D" stroke-width="1.3" stroke-linecap="round"/><path d="M12.5 1.8v2.6h-2.6M3.5 14.2v-2.6h2.6" stroke="#1F7A4D" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+  mail: `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="3" width="13" height="10" rx="1" stroke="#5B5650" stroke-width="1.2"/><path d="M2 4l6 5 6-5" stroke="#5B5650" stroke-width="1.2" stroke-linecap="round"/></svg>`
+};
+function ic(name){return `<span class="flow-icon">${ICONS[name]||''}</span>`;}
+
+/* ===================== DATA ===================== */
+const overview = [
+  {no:'1',proj:'Logistics DNA PH1 : Survey',head:'เนย',start:'Feb-26',end:'Apr-26',status:'Done',pct:100,sub:false,detail:'dna'},
+  {no:'2',proj:'Inventory Status',head:'โอ้เอ้',start:'Mar-26',end:'Nov-26',status:'On Process',pct:30,sub:false,detail:'inventory'},
+  {no:'4',proj:'Logistics DNA PH2 : Design',head:'เนย',start:'Apr-26',end:'Sep-26',status:'On Process',pct:10,sub:false,detail:'dna'},
+  {no:'5',proj:'Logistics DNA PH3 : Golive',head:'เนย',start:'May-26',end:'Nov-26',status:'Design',pct:0,sub:false,detail:'dna'},
+  {no:'6',proj:'Digital Project 2026',head:'โอ้เอ้',start:'Jul-26',end:'Dec-26',status:'Design',pct:0,sub:false,detail:null},
+  {no:'6.1',proj:'Routing Ai & เก็บงาน',head:'เก๋',start:'Jul-26',end:'Nov-26',status:'On Process',pct:40,sub:true,detail:'routing'},
+  {no:'6.2',proj:'OCR-GR PH2 (Inbound)',head:'เก๋',start:'Aug-26',end:'Oct-26',status:'On Process',pct:30,sub:true,detail:'ocr'},
+  {no:'6.3',proj:'DC Smart PH2 (Outbound)',head:'โอ้เอ้',start:'Aug-26',end:'Dec-26',status:'On Process',pct:20,sub:true,detail:'dcsmart'},
+  {no:'6.4',proj:'Workflow Adj Stock',head:'โอ้เอ้',start:'Aug-26',end:'Dec-26',status:'On Process',pct:50,sub:true,detail:'adjstock'},
+  {no:'6.5',proj:'ระบบจองคิวส่งสินค้าเวนเดอร์',head:'เนย',start:'May-26',end:'Jul-26',status:'On Process',pct:50,sub:true,detail:'vendorqueue'},
+];
+
+const cards = [
+  {key:'dna',title:'Logistics DNA',meta:'เนย · Feb–Nov 2026',pct:37,status:'On Process',note:'3-phase program · 100/10/0%'},
+  {key:'inventory',title:'Inventory Status',meta:'โอ้เอ้ · Mar–Nov 2026',pct:30,status:'On Process',note:'Non-saleable stock handling via NCR'},
+  {key:'routing',title:'Routing Ai & เก็บงาน',meta:'เก๋ · Jul–Nov 2026',pct:40,status:'On Process',note:'Automated case routing & dispatch'},
+  {key:'ocr',title:'OCR-GR PH2 (Inbound)',meta:'เก๋ · Aug–Oct 2026',pct:30,status:'On Process',note:'Auto goods receipt via OCR scan'},
+  {key:'dcsmart',title:'DC Smart PH2 (Outbound)',meta:'โอ้เอ้ · Aug–Dec 2026',pct:20,status:'On Process',note:'Outbound checker & loading flow'},
+  {key:'adjstock',title:'Workflow Adj Stock',meta:'โอ้เอ้ · Aug–Dec 2026',pct:50,status:'On Process',note:'Stock adjustment approval workflow'},
+  {key:'vendorqueue',title:'ระบบจองคิวส่งสินค้าเวนเดอร์',meta:'เนย · May–Jul 2026',pct:50,status:'On Process',note:'Vendor delivery slot booking'},
+];
+
+const details = {
+  dna: {
+    title:'Logistics DNA',
+    sub:'PH1 Survey → PH2 Design → PH3 Golive · Owner: เนย',
+    dd:[{l:'As-is Issue',v:'No SOP audit',cls:''},{l:'Target Coverage',v:'100%',cls:'green'},{l:'Overall Progress',v:'37%',cls:'amber'},{l:'Due',v:'Nov-26',cls:''}],
+    custom:'dna'
+  },
+  inventory:{
+    title:'Inventory Status',
+    sub:'Non-saleable / damaged stock handling · Owner: โอ้เอ้',
+    dd:[{l:'Status',v:'On Process',cls:'amber'},{l:'Progress',v:'30%',cls:'amber'},{l:'Target Accuracy',v:'99%',cls:'green'},{l:'Due',v:'Nov-26',cls:''}],
+    asis:[
+      ['เมื่อพบสินค้าเสียหาย หรือหาไม่พบ OPT แจ้ง Admin','alert'],
+      ['Admin ดำเนินการ Block Stock','doc'],
+      ['OPT ดำเนินการหาสาเหตุและแก้ไข','gear'],
+      ['QA ดำเนินการสอบสวน','doc'],
+      ['QA ดำเนินการขออนุมัติปรับปรุง','doc'],
+      ['QA ดำเนินการปรับปรุงในระบบ SAP','gear'],
+    ],
+    tobe:[
+      ['เมื่อพบสินค้าเสียหาย หรือหาไม่พบ','alert'],
+      ['OPT บันทึกข้อมูลเข้าระบบ NCR','scan'],
+      ['ระบบ NCR แยกสถานะ: รอตรวจสอบ / รอขออนุมัติ / รอดำเนินการ','gear'],
+      ['QA ดำเนินการตรวจสอบและติดตามผ่านระบบ NCR','check'],
+      ['QA ขออนุมัติ — ระบบปรับปรุง Auto','auto'],
+    ],
+    kpi:[['SOP การจัดการสินค้าไม่พร้อมขาย','100%'],['SOP Compliance','>90%'],['Process WIP Visibility','100%'],['Accuracy','99%'],['Lost','-20%']]
+  },
+  routing:{
+    title:'Routing Ai & เก็บงาน',
+    sub:'PH1 — เก็บงาน (Stock recovery routing) · Owner: เก๋',
+    dd:[{l:'Status',v:'On Process',cls:'amber'},{l:'Progress',v:'40%',cls:'amber'},{l:'Target Time Cut',v:'-80%',cls:'green'},{l:'Due',v:'Nov-26',cls:''}],
+    asis:[
+      ['รับเคสผ่านไลน์ โทรศัพท์ และใบส่งสินค้า','mail'],
+      ['บันทึกข้อมูลลง Google Sheet','doc'],
+      ['ตรวจสอบเคสและประเมินเงื่อนไข','gear'],
+      ['เขียนใบเบิกสินค้าเก็บงาน','doc'],
+      ['คลังจัดเตรียมสินค้า','truck'],
+      ['ทำเอกสารส่งทีมจัดส่งเพื่อจัดเที่ยว และบันทึกข้อมูลในระบบ','doc'],
+    ],
+    tobe:[
+      ['รับเคสผ่านระบบ Routing AI & เก็บงาน','scan'],
+      ['ตรวจสอบเคส & ประเมินเงื่อนไขผ่านระบบ','gear'],
+      ['กดสร้างใบเบิกเก็บงานผ่านระบบ','check'],
+      ['คลังจัดเตรียมสินค้า','truck'],
+      ['กดส่งข้อมูลให้ทีมจัดส่งจัดเที่ยวผ่านระบบ','scan'],
+      ['ระบบบันทึกข้อมูล Auto','auto'],
+    ],
+    kpi:[['Tracking All Status','90%'],['ระยะเวลาการทำงาน','-80%'],['ใช้กระดาษ','-50%']]
+  },
+  ocr:{
+    title:'OCR-GR Auto PH2 (Inbound)',
+    sub:'รับและจัดเก็บสินค้า · Owner: เก๋',
+    dd:[{l:'Status',v:'On Process',cls:'amber'},{l:'Progress',v:'30%',cls:'amber'},{l:'Target Accuracy',v:'99%',cls:'green'},{l:'Due',v:'Oct-26',cls:''}],
+    asis:[
+      ['เวนเดอร์ส่งสินค้าพร้อมเอกสารที่หน้าคลัง','truck'],
+      ['คลังตรวจสอบสินค้า','gear'],
+      ['คลังส่งเอกสารให้ข้อมูล','doc'],
+      ['ข้อมูล GR และสร้าง SU ใน SAP','doc'],
+      ['คลังนำ SU ติดที่พาเลท','gear'],
+      ['Forklift ตักสินค้าเก็บตาม SU แล้วแจ้งข้อมูล','truck'],
+      ['กดคอนเฟิร์มตำแหน่งในระบบ SAP','check'],
+    ],
+    tobe:[
+      ['เวนเดอร์ส่งสินค้าพร้อมเอกสารที่หน้าคลัง','truck'],
+      ['คลังตรวจสอบสินค้าผ่านระบบ OCR-GR','scan'],
+      ['คลังบันทึกและปริ้น SU ผ่านระบบ GR Auto','doc'],
+      ['คลังนำ SU ติดพาเลท · Forklift เข้าระบบเก็บสินค้า','truck'],
+      ['Forklift ตักสินค้าเก็บตาม SU','truck'],
+      ['Forklift สแกน SU และ Location เพื่อ CF','scan'],
+      ['ระบบตรวจสอบความถูกต้องและบันทึก SAP Auto','auto'],
+      ['หากผล Diff คลังต้องตรวจและแก้ไขทันที','alert'],
+    ],
+    kpi:[['Accuracy Stock','99%'],['Tracking All Status','90%'],['ระยะเวลาการทำงานข้อมูล','-80%'],['ใช้กระดาษ','-50%']]
+  },
+  dcsmart:{
+    title:'DC Smart PH2 (Outbound)',
+    sub:'Owner: โอ้เอ้',
+    dd:[{l:'Status',v:'On Process',cls:'amber'},{l:'Progress',v:'20%',cls:'amber'},{l:'Target Time Cut',v:'-80%',cls:'green'},{l:'Due',v:'Dec-26',cls:''}],
+    asis:[
+      ['Milk Run ตักสินค้าจากคลังมาวางที่จุดวาง DC2','truck'],
+      ['Milk Run สแกน QA ป้ายจุดวางผ่านระบบ DC Smart 1','scan'],
+      ['Data TSP รวบรวมเอกสารให้ Checker','doc'],
+      ['Checker ตรวจสอบสินค้าและส่งเอกสารคืน Data TSP','gear'],
+      ['Data TSP เรียกรถขนส่งและส่งเอกสารให้ Forklift','mail'],
+      ['Checker และคนรถตรวจสอบสินค้าร่วมกัน','gear'],
+      ['Forklift โหลดสินค้าขึ้นรถ','truck'],
+    ],
+    tobe:[
+      ['Milk Run ตักสินค้าจากคลังมาวางที่จุดวาง DC2','truck'],
+      ['Milk Run สแกน QA ป้ายจุดวางผ่านระบบ DC Smart 1','scan'],
+      ['Checker scan SU เพื่อตรวจสอบสินค้าและกดคอนเฟิร์ม','scan'],
+      ['ระบบส่งข้อมูลไปยัง Data TSP เพื่อเรียกรถขนส่ง','auto'],
+      ['Checker และคนรถตรวจสอบสินค้าร่วมกัน','gear'],
+      ['Checker สร้าง SU ผ่านระบบ DC Smart 2','doc'],
+      ['Forklift สแกน SU และทะเบียนรถเพื่อโหลดสินค้าขึ้นรถ','scan'],
+    ],
+    kpi:[['Tracking All Status','90%'],['ระยะเวลาการทำงานข้อมูล','-80%'],['ใช้กระดาษ','-50%'],['Lost','-20%']]
+  },
+  adjstock:{
+    title:'Workflow Adj Stock',
+    sub:'ขั้นตอนการปรับปรุงสต๊อก · Owner: โอ้เอ้',
+    dd:[{l:'Status',v:'On Process',cls:'amber'},{l:'Progress',v:'50%',cls:'amber'},{l:'Target Accuracy',v:'100%',cls:'green'},{l:'Due',v:'Dec-26',cls:''}],
+    asis:[
+      ['ทำรายงานปรับปรุงใน Google Sheet และส่งในระบบ ITSM','doc'],
+      ['MGR Approve','check'],
+      ['ส่งรายงานปรับปรุงให้ QA','mail'],
+      ['QA ตรวจสอบและรวบรวมรายงานปรับปรุง','gear'],
+      ['QA จัดทำเอกสารเพื่อขอปรับปรุง','doc'],
+      ['MD Approve','check'],
+      ['QA ทำปรับปรุงในระบบ SAP','gear'],
+    ],
+    tobe:[
+      ['ทำรายงานปรับปรุงใน Google Sheet','doc'],
+      ['MGR Approve','check'],
+      ['QA ตรวจสอบและรวบรวมรายงานปรับปรุง','gear'],
+      ['QA จัดทำเอกสารขอปรับปรุงในระบบ Workflow Adj Stock','scan'],
+      ['บัญชี Approve','check'],
+      ['MD Approve','check'],
+      ['ระบบปรับปรุง Auto','auto'],
+      ['QA ตรวจสอบผลการปรับปรุง','check'],
+    ],
+    kpi:[['ความถูกต้องในการปรับ','100%'],['Tracking All Status','90%'],['ระยะเวลาการทำงาน QA','-80%']]
+  },
+  vendorqueue:{
+    title:'ระบบจองคิวส่งสินค้าเวนเดอร์',
+    sub:'Owner: เนย',
+    dd:[{l:'Status',v:'On Process',cls:'amber'},{l:'Progress',v:'50%',cls:'amber'},{l:'Target Plan Visibility',v:'100%',cls:'green'},{l:'Due',v:'Jul-26',cls:''}],
+    asis:[
+      ['เวนเดอร์ขอจองคิวผ่าน Email','mail'],
+      ['ตรวจสอบไฟล์ Master ว่ามีคิวส่งสินค้าหรือไม่','doc'],
+      ['แจ้งคอนเฟิร์มการจองคิวกลับเวนเดอร์ผ่าน Email','mail'],
+      ['เวนเดอร์เข้าส่งสินค้าตามวันที่จองคิว','truck'],
+    ],
+    tobe:[
+      ['เวนเดอร์ขอจองคิวผ่านระบบเวนเดอร์ออนไลน์','scan'],
+      ['ระบบตรวจสอบและแจ้งคอนเฟิร์มคิวอัตโนมัติ','auto'],
+      ['เวนเดอร์ปริ้นใบส่งสินค้าที่มี QR Code','doc'],
+      ['เวนเดอร์เข้าส่งสินค้าตามวันที่จองคิว','truck'],
+      ['ดาต้า Check-in / Check-out เพื่อตรวจสอบการส่งสินค้า','check'],
+    ],
+    kpi:[['ลดระยะเวลาการทำงานของข้อมูล','80%'],['ทราบแพลนและความชัดเจนในการส่ง','100%'],['สามารถประเมิน Performance','100%']]
+  }
+};
+
+/* ===================== RENDER ===================== */
+function statusClass(s){
+  if(s==='Done') return 'status-done';
+  if(s==='On Process') return 'status-process';
+  return 'status-design';
+}
+function progressFillClass(s){
+  if(s==='Done') return 'progress-fill done';
+  if(s==='Design') return 'progress-fill notstarted';
+  return 'progress-fill';
+}
+
+// KPI strip — derived top-level numbers
+const totalProjects = overview.length;
+const doneCount = overview.filter(o=>o.status==='Done').length;
+const onProcessCount = overview.filter(o=>o.status==='On Process').length;
+const avgProgress = Math.round(overview.reduce((a,o)=>a+o.pct,0)/overview.length);
+const earliestStart = 'Feb-26', latestEnd='Dec-26';
+
+document.getElementById('kpiStrip').innerHTML = `
+  <div class="kpi-cell"><div class="num">${totalProjects}</div><div class="lbl">TOTAL TRACKS — FY2026</div></div>
+  <div class="kpi-cell good"><div class="num">${doneCount}</div><div class="lbl">COMPLETED</div></div>
+  <div class="kpi-cell accent"><div class="num">${onProcessCount}</div><div class="lbl">ON PROCESS</div></div>
+  <div class="kpi-cell"><div class="num">${avgProgress}%</div><div class="lbl">AVG. PROGRESS</div></div>
+  <div class="kpi-cell"><div class="num" style="font-size:24px;">${earliestStart} → ${latestEnd}</div><div class="lbl">PROGRAM WINDOW</div></div>
+`;
+
+// Overview table
+const tbody = document.getElementById('overviewBody');
+tbody.innerHTML = overview.map(o=>`
+  <tr data-detail="${o.detail||''}">
+    <td class="no">${o.no}</td>
+    <td class="proj ${o.sub?'':''}" style="${o.sub?'padding-left:34px;color:var(--text-dim);':''}">${o.proj}</td>
+    <td class="head-name">${o.head}</td>
+    <td class="dates">${o.start}</td>
+    <td class="dates">${o.end}</td>
+    <td><span class="status-pill ${statusClass(o.status)}">${o.status}</span></td>
+    <td>
+      <div class="progress-cell">
+        <div class="progress-track"><div class="${progressFillClass(o.status)}" style="width:${o.pct}%;"></div></div>
+        <div class="progress-pct">${o.pct}%</div>
+      </div>
+    </td>
+  </tr>
+`).join('');
+
+// Card grid
+const grid = document.getElementById('cardGrid');
+grid.innerHTML = cards.map(c=>`
+  <div class="proj-card ${c.status==='Done'?'is-done':(c.status==='Design'?'is-design':'')}" data-detail="${c.key}">
+    <div class="pc-no-row">
+      <div class="pc-no">PROJECT FILE</div>
+      <span class="status-pill ${statusClass(c.status)}" style="font-size:13px;padding:3px 8px;">${c.status}</span>
+    </div>
+    <h3>${c.title}</h3>
+    <div class="pc-meta"><span>${c.meta}</span></div>
+    <div class="pc-progress-row">
+      <div class="progress-track"><div class="${progressFillClass(c.status)}" style="width:${c.pct}%;"></div></div>
+      <div class="pc-bignum">${c.pct}%</div>
+    </div>
+    <div class="pc-cta">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      VIEW AS-IS / TO-BE
+    </div>
+  </div>
+`).join('');
+
+// Detail rendering
+function renderDetail(key){
+  const d = details[key];
+  if(!d) return;
+  document.getElementById('dHeadTitle').textContent = d.title;
+  document.getElementById('dHeadSub').textContent = d.sub;
+
+  let html = '';
+
+  // dd-strip
+  html += `<div class="dd-strip">` + d.dd.map(c=>`
+    <div class="dd-cell"><div class="l">${c.l}</div><div class="v ${c.cls}">${c.v}</div></div>
+  `).join('') + `</div>`;
+
+  if(d.custom === 'dna'){
+    html += `
+      <div class="issue-grid">
+        <div class="box">
+          <h4>Issue Impact</h4>
+          <ul>
+            <li>ไม่มี Cut-off ในบางขั้นตอน — WIP ค้าง / ตรวจสอบสถานะไม่ได้</li>
+            <li>SOP ไม่ครบทุกกิจกรรม — พนักงานทำงานไม่เหมือนกัน</li>
+            <li>พนักงานทำงานตามประสบการณ์ — ปัญหา productivity / Operation Error / ปรับปรุง Process ยาก</li>
+            <li>ไม่มีการ Audit SOP — มาตรฐานงานไม่คงที่</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>SOP Assessment Framework</h4>
+          <ul>
+            <li>ปัจจุบันมี SOP 37 ขั้นตอน ต้องเพิ่มอีก 36 ขั้นตอน (~50% gap)</li>
+            <li>SOP Coverage — ครบทุกกิจกรรมหรือไม่</li>
+            <li>SOP Compliance — หน้างานทำตาม SOP หรือไม่</li>
+            <li>Risk Assessment — ประเมิน SOP ที่มีความเสี่ยง</li>
+            <li>WIP & Cut-off Control — กำหนด WIP point และ Cut-off time</li>
+          </ul>
+        </div>
+      </div>
+      <div class="section-head" style="margin:28px 0 14px;"><span class="tag">SCOPE</span><h2 style="font-size:17px;">3-Phase Rollout</h2><div class="rule"></div></div>
+      <div class="phase-row">
+        <div class="phase complete"><div class="ph-name">PH1 · Survey</div><div class="ph-pct">100%</div></div>
+        <div class="phase active"><div class="ph-name">PH2 · Design</div><div class="ph-pct">10%</div></div>
+        <div class="phase"><div class="ph-name">PH3 · Golive</div><div class="ph-pct">0%</div></div>
+      </div>
+      <div class="section-head" style="margin:28px 0 8px;"><span class="tag">KPI</span><h2 style="font-size:17px;">Project Targets</h2><div class="rule"></div></div>
+      <table class="kpi-table">
+        <thead><tr><th>KPI</th><th style="text-align:right;">Target</th></tr></thead>
+        <tbody>
+          <tr><td>SOP Coverage</td><td class="target">100%</td></tr>
+          <tr><td>SOP Compliance</td><td class="target">&gt;90%</td></tr>
+          <tr><td>Process WIP Visibility</td><td class="target">100%</td></tr>
+          <tr><td>Shipment Delay</td><td class="target">-20%</td></tr>
+          <tr><td>Lost</td><td class="target">-20%</td></tr>
+        </tbody>
+      </table>
+    `;
+  } else {
+    html += `
+      <div class="flow-compare">
+        <div>
+          <div class="flow-col-head asis">As-is</div>
+          <div class="asis-flow">
+            ${d.asis.map(s=>`<div class="flow-step${s[1]==='alert'?' is-risk':''}"><div class="flow-dot">●</div><div class="flow-text">${s[0]}${ic(s[1])}</div></div>`).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="flow-col-head tobe">To-be</div>
+          <div class="tobe-flow">
+            ${d.tobe.map(s=>`<div class="flow-step${s[1]==='alert'?' is-risk':''}"><div class="flow-dot">●</div><div class="flow-text">${s[0]}${ic(s[1])}</div></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="section-head" style="margin:8px 0 8px;"><span class="tag">KPI</span><h2 style="font-size:17px;">Project Targets</h2><div class="rule"></div></div>
+      <table class="kpi-table">
+        <thead><tr><th>KPI</th><th style="text-align:right;">Target</th></tr></thead>
+        <tbody>
+          ${d.kpi.map(k=>`<tr><td>${k[0]}</td><td class="target">${k[1]}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  document.getElementById('dBody').innerHTML = html;
+  document.getElementById('overlay').classList.add('open');
+}
+
+document.querySelectorAll('[data-detail]').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    const key = el.getAttribute('data-detail');
+    if(key) renderDetail(key);
+  });
+});
+document.getElementById('closeBtn').addEventListener('click', ()=>{
+  document.getElementById('overlay').classList.remove('open');
+});
+document.getElementById('overlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'overlay') document.getElementById('overlay').classList.remove('open');
+});
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') document.getElementById('overlay').classList.remove('open');
+});
+</script>
+</body>
+</html>
